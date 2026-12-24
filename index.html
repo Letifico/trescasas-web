@@ -43,56 +43,45 @@
 
   <!--
     ACTUALIZACIÓN AUTOMÁTICA
-    publicar.ps1 cambia 202612071832 por la fecha de cada publicación y deja en
+    publicar.ps1 cambia 202612240302 por la fecha de cada publicación y deja en
     la web un version-web.json con esa misma fecha. Al abrir la app (y al volver
     a ella) se compara: si hay una publicación más nueva, se borra la caché de la
     app y se recarga sola. El service worker de los avisos NO se toca.
   -->
   <script>
     (function () {
-      var ESTA = '202612071832';
-      if (ESTA.indexOf('__') === 0) return; // sin sellar (flutter run en local)
-      var mirando = false;
+      var ESTA = '202612240302';
+      // version-web.json
+      if (!('serviceWorker' in navigator)) return;
 
-      function comprobar() {
-        if (mirando) return;
-        mirando = true;
-        fetch('version-web.json?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (j) {
-            if (!j || !j.build || j.build === ESTA) return;
-            // Evita bucles: solo un intento por cada versión nueva.
-            var clave = 'tc-recarga-' + j.build;
-            try { if (sessionStorage.getItem(clave)) return; sessionStorage.setItem(clave, '1'); } catch (e) {}
-            var tareas = [];
-            if ('caches' in window) {
-              tareas.push(caches.keys().then(function (ks) {
-                return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-              }));
-            }
-            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-              tareas.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
-                return Promise.all(regs.map(function (reg) {
-                  var sw = reg.active || reg.waiting || reg.installing;
-                  var url = sw ? sw.scriptURL : '';
-                  if (url.indexOf('firebase-messaging-sw') >= 0) return null; // avisos: se queda
-                  return reg.unregister();
-                }));
-              }));
-            }
-            Promise.all(tareas).catch(function () {}).then(function () {
-              var ma = /[?&]acto=([a-z0-9][a-z0-9-]{2,80})/.exec(location.search); location.replace(location.pathname + '?v=' + j.build + (ma ? '&acto=' + ma[1] : ''));
-            });
-          })
-          .catch(function () {})
-          .then(function () { mirando = false; });
-      }
+      var actual = navigator.serviceWorker.controller;
+      var recargando = false;
 
-      comprobar();
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') comprobar();
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (recargando || !actual) return;
+        var nuevo = navigator.serviceWorker.controller;
+        if (!nuevo || !nuevo.scriptURL.includes('/offline-sw.js')) return;
+        recargando = true;
+        location.reload();
       });
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register(
+            '/offline-sw.js',
+            {scope: '/', updateViaCache: 'none'}
+          );
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) reg.update().catch(() => {});
+          });
+        } catch (e) {
+          console.warn('Modo offline no disponible', e);
+        }
+      });
+    }
   </script>
 </head>
 <body>
@@ -120,6 +109,6 @@
     window.addEventListener('focus', mirar);
   })();
   </script>
-  <script src="flutter_bootstrap.js?v=202612071832" async></script>
+  <script src="flutter_bootstrap.js?v=202612240302" async></script>
 </body>
 </html>
