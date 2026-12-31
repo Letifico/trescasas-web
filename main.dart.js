@@ -31683,7 +31683,7 @@ d=A.d3("https://avisos.trescasas.info/hola",0,null)
 c=t.N
 b=A.au(["Content-Type","application/json"],c,c)
 s=12
-return A.n(A.PH(d,B.ak.nb(A.au(["id",j,"plataforma",f,"version","55","pruebas",n],c,t.K),null),b).j3(B.mh),$async$rf)
+return A.n(A.PH(d,B.ak.nb(A.au(["id",j,"plataforma",f,"version","56","pruebas",n],c,t.K),null),b).j3(B.mh),$async$rf)
 case 12:e=a2
 s=e.b===200?13:14
 break
@@ -110614,7 +110614,7 @@ for(l=m.length,k=null,j=0,i="\ud83d\udccb Mi plan \xb7 Fiestas de Trescasas 2026
 g=h.b
 if(g!==k){i=i+"\n"+(A.hC(g).toUpperCase()+"\n")
 k=g}f=h.c
-i+="  "+(f==null?"--:--":f)+" \xb7 "+h.e+"\n"}m=i+"\n\ud83d\udcf2 letifico.github.io\n"
+i+="  "+(f==null?"--:--":f)+" \xb7 "+h.e+"\n"}m=i+"\n\ud83d\udcf2 fiestas.trescasas.info\n"
 n=A.d3("https://wa.me/?text="+A.r4(2,B.c.rv(m.charCodeAt(0)==0?m:m),B.al,!1),0,null)
 p=4
 s=7

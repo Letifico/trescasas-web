@@ -43,14 +43,14 @@
 
   <!--
     ACTUALIZACIÓN AUTOMÁTICA
-    publicar.ps1 cambia 202612302120 por la fecha de cada publicación y deja en
+    publicar.ps1 cambia 202612310201 por la fecha de cada publicación y deja en
     la web un version-web.json con esa misma fecha. Al abrir la app (y al volver
     a ella) se compara: si hay una publicación más nueva, se borra la caché de la
     app y se recarga sola. El service worker de los avisos NO se toca.
   -->
   <script>
     (function () {
-      var ESTA = '202612302120';
+      var ESTA = '202612310201';
       // version-web.json
       if (!('serviceWorker' in navigator)) return;
 
@@ -109,6 +109,6 @@
     window.addEventListener('focus', mirar);
   })();
   </script>
-  <script src="flutter_bootstrap.js?v=202612302120" async></script>
+  <script src="flutter_bootstrap.js?v=202612310201" async></script>
 </body>
 </html>
